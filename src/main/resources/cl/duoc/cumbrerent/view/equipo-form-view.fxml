@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="640.0" prefWidth="620.0"
+            stylesheets="@estilos.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.cumbrerent.controller.EquipoFormController">
+
+    <top>
+        <VBox styleClass="header-box">
+            <Label fx:id="lblTituloFormulario" styleClass="header-title" text="Registrar Equipo Outdoor" />
+            <Label styleClass="header-subtitle" text="Completa los datos del equipo y del cliente asociado" />
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <content>
+                <VBox spacing="14.0" styleClass="content-box">
+
+                    <!-- Sección 1: Datos comunes del equipo -->
+                    <VBox spacing="10.0" styleClass="card-box">
+                        <Label styleClass="section-title" text="Datos del equipo" />
+                        <GridPane hgap="12.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="150.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+
+                            <Label text="Tipo de equipo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione tipo"
+                                      GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtCodigo" promptText="Ej: CRP-0104 o SAC-0215"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtMarca" promptText="Ej: Doite, Lippi, North Face"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <TextField fx:id="txtModelo" promptText="Ej: Himalaya 2"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                            <Label text="Peso (kg):" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                            <TextField fx:id="txtPeso" promptText="Entre 0.2 y 25.0"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                            <Label text="Días de arriendo:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                            <TextField fx:id="txtDias" promptText="Entre 1 y 30"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                            <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                            <ComboBox fx:id="cmbEstado" maxWidth="Infinity"
+                                      GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        </GridPane>
+                    </VBox>
+
+                    <!-- Sección 2: Datos específicos según tipo (RF6) -->
+                    <HBox spacing="12.0">
+                        <VBox fx:id="boxCarpa" spacing="8.0" styleClass="card-box" HBox.hgrow="ALWAYS">
+                            <Label styleClass="section-title" text="Datos de Carpa" />
+                            <Label text="Capacidad (1 a 8 personas):" />
+                            <TextField fx:id="txtCapacidad" promptText="Ej: 4" />
+                            <Label text="Temporada:" />
+                            <ComboBox fx:id="cmbTemporada" maxWidth="Infinity" promptText="Seleccione temporada" />
+                        </VBox>
+
+                        <VBox fx:id="boxSaco" spacing="8.0" styleClass="card-box" HBox.hgrow="ALWAYS">
+                            <Label styleClass="section-title" text="Datos de Saco de dormir" />
+                            <Label text="Temp. mínima (-20 a 15 °C):" />
+                            <TextField fx:id="txtTempMinima" promptText="Ej: -5" />
+                            <Label text="Tipo de relleno:" />
+                            <ComboBox fx:id="cmbRelleno" maxWidth="Infinity" promptText="Seleccione relleno" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Sección 3: Cliente asociado (RF1) -->
+                    <VBox spacing="10.0" styleClass="card-box">
+                        <Label styleClass="section-title" text="Cliente asociado" />
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Cliente registrado:" />
+                            <ComboBox fx:id="cmbCliente" maxWidth="Infinity" promptText="Seleccione un cliente"
+                                      HBox.hgrow="ALWAYS" />
+                        </HBox>
+
+                        <Separator />
+                        <CheckBox fx:id="chkNuevoCliente" text="Registrar un cliente nuevo en este momento" />
+
+                        <GridPane fx:id="gridNuevoCliente" hgap="12.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="150.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+
+                            <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtRutCliente" promptText="Sin puntos y con guion (ej: 18456789-2)"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Nombre completo:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtNombreCliente" promptText="Ej: Sofía Contreras Díaz"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Teléfono (9 dígitos):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtTelefonoCliente" promptText="Ej: 987654321"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        </GridPane>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0" style="-fx-background-color: #EAE4D7;">
+            <padding>
+                <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
+            </padding>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnCancelar" onAction="#onCancelar" styleClass="btn-neutral" text="Cancelar" />
+            <Button fx:id="btnGuardar" onAction="#onGuardar" styleClass="btn-primary" text="Guardar" />
+        </HBox>
+    </bottom>
+
+</BorderPane>
