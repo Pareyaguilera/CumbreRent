@@ -115,8 +115,29 @@ public class EquipoFormController {
     @FXML
     private void onGuardar() {
         try {
-            Cliente clienteSeleccionado = obtenerORegistrarCliente();
+            // 1. Validar y construir objetos en memoria (sin tocar la BD todavía)
+            Cliente clienteSeleccionado = obtenerCliente();
             EquipoOutdoor equipo = construirEquipo(clienteSeleccionado);
+
+            // 2. Verificar duplicados antes de insertar nada en MySQL
+            if (chkNuevoCliente.isSelected()
+                    && clienteRepository.buscarPorRut(clienteSeleccionado.getRut()) != null) {
+                throw new IllegalArgumentException(
+                        "Ya existe un cliente registrado con el RUT " + clienteSeleccionado.getRut() + "."
+                );
+            }
+
+            if (equipoEnEdicion == null
+                    && equipoRepository.buscarPorCodigo(equipo.getCodigo()) != null) {
+                throw new IllegalArgumentException(
+                        "Ya existe un equipo registrado con el código " + equipo.getCodigo() + "."
+                );
+            }
+
+            // 3. Con todo validado, recién ahora guardamos en MySQL
+            if (chkNuevoCliente.isSelected()) {
+                clienteRepository.registrar(clienteSeleccionado);
+            }
 
             if (equipoEnEdicion == null) {
                 equipoRepository.registrar(equipo);
@@ -169,15 +190,13 @@ public class EquipoFormController {
         gridNuevoCliente.setDisable(!crearNuevo);
     }
 
-    private Cliente obtenerORegistrarCliente() throws SQLException {
+    private Cliente obtenerCliente() {
         if (chkNuevoCliente.isSelected()) {
-            Cliente nuevo = new Cliente(
+            return new Cliente(
                     txtRutCliente.getText(),
                     txtNombreCliente.getText(),
                     txtTelefonoCliente.getText()
             );
-            clienteRepository.registrar(nuevo);
-            return nuevo;
         }
 
         Cliente seleccionado = cmbCliente.getValue();

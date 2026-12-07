@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class ConexionBD {
 
     private static final String URL =
-            "jdbc:mysql://localhost:3306/cumbrerent_db?useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true";
+            "jdbc:mysql://localhost:3306/cumbrerent_db?useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true&characterEncoding=UTF-8";
     private static final String USER = "cumbre_user";
     private static final String PASSWORD = "cumbre_pass";
 

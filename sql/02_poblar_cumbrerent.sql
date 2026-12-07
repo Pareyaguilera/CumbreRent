@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 USE cumbrerent_db;
 
 INSERT INTO cliente (rut, nombre_completo, telefono) VALUES
